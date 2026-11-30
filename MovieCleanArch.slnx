@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Src/" />
+  <Folder Name="/Src/API/">
+    <Project Path="MovieCleanArch.API/MovieCleanArch.API.csproj" />
+  </Folder>
+  <Folder Name="/Src/Core/">
+    <Project Path="App.Application/App.Application.csproj" Id="37cea3c0-7733-4535-99e8-61c8d2e93456" />
+    <Project Path="App.Domain/App.Domain.csproj" Id="0263899f-c04b-4d98-ac99-9af847474c20" />
+  </Folder>
+  <Folder Name="/Src/Infrastructure/">
+    <Project Path="App.Persistence/App.Persistence.csproj" Id="6c50dc21-6495-42ff-b8a1-d119cdb09d05" />
+  </Folder>
+</Solution>
