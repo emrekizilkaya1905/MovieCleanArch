@@ -256,8 +256,7 @@ SeedDataExtensions uses a scoped AppDbContext and a transaction. On a fresh migr
 
 Movies are matched by title/year, actors by name/birth year, and reviews by movie/reviewer name. Existing links are reused. Only blank or Unknown roles are filled; existing real roles are preserved. Repeated sequential runs are designed not to duplicate seed records. Budget figures are sample data.
 
-## Current verification
+## Current status
 
-The solution has compiled with zero errors and warnings. Swagger/OpenAPI and invalid-request handling were checked during migration. At that point, database-backed requests failed because MovieCleanArchDb was unavailable. A migration is now present, but a complete database-backed HTTP regression run has not been recorded for this version.
+The database migration has been applied to MovieCleanArchDb. The application owner has confirmed that the application is working, including its database-backed functionality. The solution also compiled with zero errors and warnings during the migration checks.
 
-After applying migrations, verify CRUD operations, role-aware actor linking, movie-detail responses and repeated seed startup through Swagger or Postman.
