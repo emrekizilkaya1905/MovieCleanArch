@@ -1,3 +1,5 @@
+using MovieApi.Data.Actors;
+using MovieApi.Data.Reviews;
 using MovieApi.Core.DomainContracts;
 using MovieApi.Data;
 using MovieApi.Data.Movies;
@@ -16,8 +18,10 @@ public static class RepositoryExtensions
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<IMovieRepository, MovieRepository>();
+        services.AddScoped<IActorRepository, ActorRepository>();
+        services.AddScoped<IReviewRepository, ReviewRepository>();
         services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
-        services.AddScoped<IUnitWork, UnitOfWork>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
         return services;
     }
 }

@@ -1,3 +1,4 @@
+using MovieApi.Service.Contracts;
 using MovieApi.Service.Contracts.Actors;
 using MovieApi.Service.Contracts.Movies;
 using MovieApi.Service.Contracts.Reviews;
@@ -14,6 +15,7 @@ public static class ServiceExtension
 {
     public static IServiceCollection AddServices(this IServiceCollection services)
     {
+        services.AddScoped<IServiceManager, ServiceManager>();
         services.AddScoped<IMovieService, MovieService>();
         services.AddScoped<IActorService, ActorService>();
         services.AddScoped<IReviewService, ReviewService>();

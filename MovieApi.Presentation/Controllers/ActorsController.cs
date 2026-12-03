@@ -1,35 +1,35 @@
 using MovieApi.Core.DTOs.Actors.AddToMovie;
 using MovieApi.Core.DTOs.Actors.Create;
 using MovieApi.Core.DTOs.Actors.Update;
-using MovieApi.Service.Contracts.Actors;
+using MovieApi.Service.Contracts;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MovieApi.Presentation.Controllers;
 
-public class ActorsController(IActorService actorService) : CustomBaseController
+public class ActorsController(IServiceManager serviceManager) : CustomBaseController
 {
     [HttpGet]
     public async Task<IActionResult> GetAll() =>
-        CreateActionResult(await actorService.GetAllListAsync());
+        CreateActionResult(await serviceManager.ActorService.GetAllListAsync());
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById([FromRoute] int id) =>
-        CreateActionResult(await actorService.GetByIdAsync(id));
+        CreateActionResult(await serviceManager.ActorService.GetByIdAsync(id));
 
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] ActorCreateDto request) =>
-        CreateActionResult(await actorService.CreateAsync(request));
+        CreateActionResult(await serviceManager.ActorService.CreateAsync(request));
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update([FromRoute] int id, [FromBody] ActorUpdateDto request) =>
-        CreateActionResult(await actorService.UpdateAsync(id, request));
+        CreateActionResult(await serviceManager.ActorService.UpdateAsync(id, request));
 
     [HttpPost("/api/movies/{movieId:int}/actors/{actorId:int}")]
     public async Task<IActionResult> AddToMovie(
         [FromRoute] int movieId,
         [FromRoute] int actorId,
         [FromBody] AddActorToMovieDto request) =>
-        CreateActionResult(await actorService.AddToMovieAsync(movieId, actorId, request));
+        CreateActionResult(await serviceManager.ActorService.AddToMovieAsync(movieId, actorId, request));
 }
 
 
