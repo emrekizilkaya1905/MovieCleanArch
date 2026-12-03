@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
+using MovieApi.Core.DTOs.Movies.Patch;
 using MovieApi.Core.Common;
 using MovieApi.Core;
 using MovieApi.Core.DomainContracts;
@@ -14,7 +16,7 @@ namespace MovieApi.Services.Movies;
 
 public class MovieService(
     IUnitOfWork unitOfWork,
-    IMapper mapper) : IMovieService
+    IMapper mapper, FluentValidation.IValidator<MoviePatchDto> patchValidator) : IMovieService
 {
     public async Task<ServiceResult<PagedResult<MovieDto>>> GetAllListAsync(MovieQuery query)
     {
@@ -92,6 +94,60 @@ public class MovieService(
         
         await unitOfWork.SaveChangesAsync();
 
+        return ServiceResult.Success(HttpStatusCode.NoContent);
+    }
+
+    public async Task<ServiceResult> PatchAsync(int id, JsonPatchDocument<MoviePatchDto> patch)
+    {
+        var policyError = Patch.MoviePatchPolicy.Validate(patch);
+        if (policyError is not null) return ServiceResult.Fail(policyError);
+        var movie = await unitOfWork.Movies.GetByIdAsync(id);
+        if (movie is null) return ServiceResult.Fail("Movie not found.", HttpStatusCode.NotFound);
+
+        // Work only on a detached DTO; a partially applied patch never changes tracked entities.
+        var candidate = new MoviePatchDto
+        {
+            Title = movie.Title, Year = movie.Year, GenreId = movie.GenreId, Duration = movie.Duration,
+            Details = new MovieDetailsPatchDto
+            {
+                Synopsis = movie.Details?.Synopsis ?? string.Empty,
+                Language = movie.Details?.Language ?? string.Empty,
+                Budget = movie.Details?.Budget ?? 0
+            }
+        };
+        var patchErrors = new List<string>();
+        patch.ApplyTo(candidate, error => patchErrors.Add(error.ErrorMessage));
+        if (patchErrors.Count > 0) return ServiceResult.Fail(patchErrors);
+        var validation = await patchValidator.ValidateAsync(candidate);
+        if (!validation.IsValid)
+            return ServiceResult.Fail(validation.Errors.Select(error => error.ErrorMessage).ToList());
+
+        var genre = await unitOfWork.Genres.GetByIdAsync(candidate.GenreId);
+        if (genre is null) return ServiceResult.Fail($"Genre with ID {candidate.GenreId} does not exist. Select an existing genre.");
+        if (await unitOfWork.Movies.TitleExistsAsync(candidate.Title, id))
+            return ServiceResult.Fail("A movie with this title already exists.");
+        var businessError = MovieBusinessRules.Validate(candidate.Year, genre.Name, candidate.Details.Budget,
+            await unitOfWork.Movies.ActorCountAsync(id), await unitOfWork.Reviews.CountByMovieAsync(id));
+        if (businessError is not null) return ServiceResult.Fail(businessError);
+
+        movie.Title = candidate.Title.Trim();
+        movie.Year = candidate.Year;
+        movie.GenreId = candidate.GenreId;
+        movie.Genre = genre;
+        movie.Duration = candidate.Duration;
+        // Missing details are created only when the patch actually modifies a detail field.
+        var changesDetails = patch.Operations.Any(operation =>
+            (operation.op != "test" && operation.path.StartsWith("/details/", StringComparison.Ordinal)) ||
+            (operation.op == "move" && operation.from.StartsWith("/details/", StringComparison.Ordinal)));
+        if (movie.Details is not null || changesDetails)
+        {
+            movie.Details ??= new MovieDetail();
+            movie.Details.Synopsis = candidate.Details.Synopsis;
+            movie.Details.Language = candidate.Details.Language;
+            movie.Details.Budget = candidate.Details.Budget;
+        }
+        // EF Core saves both entities in one transaction.
+        await unitOfWork.SaveChangesAsync();
         return ServiceResult.Success(HttpStatusCode.NoContent);
     }
 

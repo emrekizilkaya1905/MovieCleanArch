@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
+using MovieApi.Core.DTOs.Movies.Patch;
 using MovieApi.Core.DTOs.Movies;
 using MovieApi.Core.Common;
 using MovieApi.Core.DTOs.Movies.Create;
@@ -29,6 +31,11 @@ public class MoviesController(IServiceManager serviceManager) : CustomBaseContro
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update([FromRoute] int id, [FromBody] MovieUpdateDto request) =>
         CreateActionResult(await serviceManager.MovieService.UpdateAsync(id, request));
+
+    [HttpPatch("{id:int}")]
+    [Consumes("application/json-patch+json")]
+    public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] JsonPatchDocument<MoviePatchDto> patch) =>
+        CreateActionResult(await serviceManager.MovieService.PatchAsync(id, patch));
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete([FromRoute] int id) =>

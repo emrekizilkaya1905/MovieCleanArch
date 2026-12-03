@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
+using MovieApi.Core.DTOs.Movies.Patch;
 using MovieApi.Core.Common;
 using MovieApi.Core;
 using MovieApi.Core.DTOs.Movies;
@@ -14,6 +16,7 @@ public interface IMovieService
     Task<ServiceResult<MovieDetailDto>> GetDetailsAsync(int id);
     Task<ServiceResult<MovieDto>> CreateAsync(MovieCreateDto request);
     Task<ServiceResult> UpdateAsync(int id, MovieUpdateDto request);
+    Task<ServiceResult> PatchAsync(int id, JsonPatchDocument<MoviePatchDto> patch);
     Task<ServiceResult> DeleteAsync(int id);
 }
 
