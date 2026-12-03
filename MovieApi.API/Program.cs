@@ -1,12 +1,13 @@
-using MovieApi.API.Extensions;
-using MovieApi.Services.Extensions;
+using MovieApi.Core.Entities;
 using MovieApi.Data.Extensions;
+using MovieApi.Presentation.Controllers;
+using MovieApi.Services.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddApplicationPart(typeof(CustomBaseController).Assembly);
 builder.Services.AddRepositories(builder.Configuration);
 builder.Services.AddServices();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -17,7 +18,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.SeedData();
+    app.Services.SeedData();
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {

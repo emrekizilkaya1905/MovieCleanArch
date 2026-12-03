@@ -1,11 +1,14 @@
+using MovieApi.Core;
+using MovieApi.Core.DomainContracts;
+using MovieApi.Core.DTOs.Actors;
+using MovieApi.Core.DTOs.Actors.AddToMovie;
+using MovieApi.Core.DTOs.Actors.Create;
+using MovieApi.Core.DTOs.Actors.Update;
 using MovieApi.Core.Entities;
-using MovieApi.Services.Contracts.Persistence;
-using MovieApi.Services.Actors.AddToMovie;
+using MovieApi.Service.Contracts.Actors;
 using System.Net;
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
-using MovieApi.Services.Actors.Create;
-using MovieApi.Services.Actors.Update;
 
 namespace MovieApi.Services.Actors;
 

@@ -1,8 +1,8 @@
-using AutoMapper;
+using MovieApi.Core.DTOs.Movies;
+using MovieApi.Core.DTOs.Movies.Create;
+using MovieApi.Core.DTOs.Movies.Update;
 using MovieApi.Core.Entities;
-using MovieApi.Services.Contracts.Persistence;
-using MovieApi.Services.Movies.Create;
-using MovieApi.Services.Movies.Update;
+using AutoMapper;
 
 namespace MovieApi.Services.Movies;
 

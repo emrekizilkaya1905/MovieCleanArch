@@ -1,7 +1,8 @@
-using AutoMapper;
+using MovieApi.Core.DTOs.Actors;
+using MovieApi.Core.DTOs.Actors.Create;
+using MovieApi.Core.DTOs.Actors.Update;
 using MovieApi.Core.Entities;
-using MovieApi.Services.Actors.Create;
-using MovieApi.Services.Actors.Update;
+using AutoMapper;
 
 namespace MovieApi.Services.Actors;
 

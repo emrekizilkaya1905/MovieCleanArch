@@ -1,3 +1,5 @@
+using MovieApi.Core.DTOs.Actors.Update;
+using MovieApi.Core.Entities;
 using FluentValidation;
 
 namespace MovieApi.Services.Actors.Update;

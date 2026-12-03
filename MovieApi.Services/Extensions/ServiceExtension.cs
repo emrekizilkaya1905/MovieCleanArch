@@ -1,9 +1,12 @@
-using FluentValidation;
-using FluentValidation.AspNetCore;
-using Microsoft.Extensions.DependencyInjection;
+using MovieApi.Service.Contracts.Actors;
+using MovieApi.Service.Contracts.Movies;
+using MovieApi.Service.Contracts.Reviews;
 using MovieApi.Services.Actors;
 using MovieApi.Services.Movies;
 using MovieApi.Services.Reviews;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace MovieApi.Services.Extensions;
 

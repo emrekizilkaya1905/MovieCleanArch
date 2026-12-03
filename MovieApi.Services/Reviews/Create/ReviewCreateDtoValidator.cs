@@ -1,3 +1,5 @@
+using MovieApi.Core.DTOs.Reviews.Create;
+using MovieApi.Core.Entities;
 using FluentValidation;
 
 namespace MovieApi.Services.Reviews.Create;

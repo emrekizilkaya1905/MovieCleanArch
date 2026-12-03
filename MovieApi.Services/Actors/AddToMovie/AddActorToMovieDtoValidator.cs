@@ -1,3 +1,4 @@
+using MovieApi.Core.DTOs.Actors.AddToMovie;
 using FluentValidation;
 
 namespace MovieApi.Services.Actors.AddToMovie;

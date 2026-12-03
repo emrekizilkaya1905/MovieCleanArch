@@ -1,4 +1,4 @@
-using MovieApi.Services.Contracts.Persistence;
+using MovieApi.Core.DomainContracts;
 namespace MovieApi.Data;
 
 public class UnitOfWork(AppDbContext context) : IUnitWork

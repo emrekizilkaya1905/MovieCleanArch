@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MovieApi.Services\MovieApi.Services.csproj" />
+    <ProjectReference Include="..\MovieApi.Core\MovieApi.Core.csproj" />
   </ItemGroup>
 
 </Project>

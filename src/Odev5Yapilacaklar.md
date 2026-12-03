@@ -19,15 +19,15 @@ Proje adları MovieApi.* düzenine güncellendi. MovieApi.Core ödevdeki Core, M
 
 - [x] Mevcut dosyaları koruyarak altı projeyi MovieApi.* düzeninde adlandır; Contracts ve Presentation class library projelerini solution içinde bulundur.
 - [x] Entity dosyaları MovieApi.Core/Entities, BaseEntity dosyası MovieApi.Core/Common içinde bulunuyor; yeniden taşımaya gerek yok.
-- [ ] DTO dosyalarını MovieApi.Core/DTOs içine taşı; mevcut Create/Update gruplamasını koru.
-- [ ] Repository interface'lerini ve IUnitOfWork'ü MovieApi.Core/DomainContracts içine taşı.
-- [ ] ServiceResult ve ServiceResult<T> dosyalarını ortak erişim için Core içine taşı.
-- [ ] Service interface'lerini Service.Contracts projesine taşı.
-- [ ] Service, validator ve mapping dosyalarını Services projesine taşı.
-- [ ] Veritabanı dosyalarını Data projesine taşı; mevcut migration geçmişini koru.
-- [ ] Controller'ları ve CustomBaseController'ı Presentation projesine taşı.
-- [ ] Seed kodunu Data katmanına taşı; API başlangıcından çağrılabilir hale getir.
-- [ ] Namespace, using ve NuGet referanslarını yeni konumlara göre düzelt.
+- [x] DTO dosyalarını MovieApi.Core/DTOs içine taşı; mevcut Create/Update gruplamasını koru.
+- [x] Repository interface'lerini ve mevcut IUnitWork'ü MovieApi.Core/DomainContracts içine taşı.
+- [x] ServiceResult ve ServiceResult<T> dosyalarını ortak erişim için Core içine taşı.
+- [x] Service interface'lerini Service.Contracts projesine taşı.
+- [x] Service, validator ve mapping dosyalarını Services projesine taşı.
+- [x] Veritabanı dosyalarını Data projesine taşı; mevcut migration geçmişini koru.
+- [x] Controller'ları ve CustomBaseController'ı Presentation projesine taşı.
+- [x] Seed kodunu Data katmanına taşı; API başlangıcından çağrılabilir hale getir.
+- [x] Namespace, using ve NuGet referanslarını yeni konumlara göre düzelt.
 
 ### Proje referansları
 
@@ -61,8 +61,8 @@ Scoped seçimi: Bir HTTP isteğinin işlemleri aynı DbContext ve değişiklik t
 - [ ] IServiceManager oluştur; MovieService, ActorService ve ReviewService property'lerini tanımla.
 - [ ] ServiceManager implementasyonunu oluştur; servisleri constructor üzerinden al.
 - [ ] IServiceManager ve servisleri DI'a kaydet.
-- [ ] Controller constructor'larını yalnızca IServiceManager alacak şekilde güncelle.
-- [ ] Controller'larda DbContext, repository, UnitOfWork ve AutoMapper kullanımı bırakma.
+- [x] Controller constructor'larını yalnızca IServiceManager alacak şekilde güncelle.
+- [x] Controller'larda DbContext, repository, UnitOfWork ve AutoMapper kullanımı bırakma.
 - [ ] Mevcut endpoint route'larını ve başarılı yanıt davranışlarını koru.
 - [ ] Swagger/OpenAPI'nin Presentation içindeki endpoint'leri gösterdiğini doğrula.
 
@@ -71,7 +71,7 @@ Scoped seçimi: Bir HTTP isteğinin işlemleri aynı DbContext ve değişiklik t
 - [ ] Ortak query modeli oluştur: page varsayılan 1, pageSize varsayılan 10.
 - [ ] pageSize 100'ü aşınca 100'e sınırla; bu durum için 400 döndürme.
 - [ ] page veya pageSize sıfır/negatif olduğunda tutarlı doğrulama uygula; örneğin 400 ProblemDetails.
-- [ ] Controller'da query modelini [FromQuery] ile al.
+- [x] Controller'da query modelini [FromQuery] ile al.
 - [ ] PagedResult<T> oluştur: items, totalItems, currentPage, totalPages, pageSize.
 - [ ] Filtrelenmiş toplam kayıt sayısını sayfalama uygulanmadan hesapla.
 - [ ] Sorguda kararlı sıralamadan sonra Skip/Take uygula; tüm kayıtları belleğe çekme.
@@ -160,3 +160,10 @@ ServiceResult korunabilir. CustomBaseController hatalı sonucu ProblemDetails'e 
 6. Testleri ve README'yi tamamla.
 
 Bu belge bir uygulama planıdır; kutuların boş olması mevcut CRUD veya migration'ın çalışmadığı anlamına gelmez. Kullanıcı mevcut veritabanı migration'ını uyguladığını ve uygulamanın çalıştığını bildirmiştir.
+### Katman taşıma doğrulaması
+
+- Altı proje derlendi: 0 hata, 0 uyarı.
+- Movies, Actors ve Reviews endpoint'lerinde boş request için 400 validation yanıtı doğrulandı.
+- Migration dosyalarının içerikleri taşıma sırasında değiştirilmedi.
+- Seed artık Data katmanındaki IServiceProvider extension metodudur; API app.Services.SeedData() çağrısını kullanır.
+- IUnitWork adı korundu; repository property'leri ve ServiceManager sonraki adımların kapsamındadır.

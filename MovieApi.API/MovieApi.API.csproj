@@ -20,4 +20,7 @@
     <ProjectReference Include="..\MovieApi.Data\MovieApi.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MovieApi.Presentation\MovieApi.Presentation.csproj" />
+  </ItemGroup>
 </Project>

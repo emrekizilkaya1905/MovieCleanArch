@@ -1,6 +1,7 @@
-using AutoMapper;
+using MovieApi.Core.DTOs.Reviews;
+using MovieApi.Core.DTOs.Reviews.Create;
 using MovieApi.Core.Entities;
-using MovieApi.Services.Reviews.Create;
+using AutoMapper;
 
 namespace MovieApi.Services.Reviews;
 

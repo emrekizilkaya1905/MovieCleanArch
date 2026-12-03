@@ -1,4 +1,5 @@
-using MovieApi.Services.Contracts.Persistence;
+using MovieApi.Core.DomainContracts;
+using MovieApi.Data;
 using MovieApi.Data.Movies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

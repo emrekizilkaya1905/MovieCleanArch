@@ -1,5 +1,5 @@
 using MovieApi.Core.Common;
-using MovieApi.Services.Contracts.Persistence;
+using MovieApi.Core.DomainContracts;
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 
