@@ -27,11 +27,16 @@ public class ReviewService(
 
     public async Task<ServiceResult<ReviewDto>> CreateAsync(int movieId, ReviewCreateDto request)
     {
-        if (!await unitOfWork.Movies.AnyAsync(movieId))
+        var movie = await unitOfWork.Movies.GetByIdAsync(movieId);
+        if (movie is null)
         {
             return ServiceResult<ReviewDto>.Fail("Movie not found.", HttpStatusCode.NotFound);
         }
 
+        var count = await unitOfWork.Reviews.CountByMovieAsync(movieId);
+        var limit = MovieApi.Services.Movies.MovieBusinessRules.ReviewLimit(movie.Year, DateTime.UtcNow.Year);
+        if (count >= limit)
+            return ServiceResult<ReviewDto>.Fail($"This movie can have at most {limit} reviews.");
         var review = mapper.Map<Review>(request);
         review.MovieId = movieId;
         review.ReviewerName = review.ReviewerName.Trim();

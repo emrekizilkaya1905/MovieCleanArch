@@ -73,6 +73,10 @@ public class ActorService(
             return ServiceResult.Fail("Actor is already linked to this movie.", HttpStatusCode.BadRequest);
         }
 
+        var error = MovieApi.Services.Movies.MovieBusinessRules.Validate(movie.Year, movie.Genre.Name,
+            movie.Details?.Budget, movie.MovieActors.Count + 1, 0);
+        if (error is not null) return ServiceResult.Fail(error);
+
         movie.MovieActors.Add(new MovieActor
         {
             MovieId = movieId,

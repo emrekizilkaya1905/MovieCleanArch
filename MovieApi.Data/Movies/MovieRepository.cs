@@ -8,10 +8,17 @@ using Microsoft.EntityFrameworkCore;
 namespace MovieApi.Data.Movies;
 public class MovieRepository(AppDbContext context) : GenericRepository<Movie, int>(context), IMovieRepository
 {
+    public Task<bool> TitleExistsAsync(string title, int? excludedId = null)
+    {
+        var normalized = title.Trim().ToUpperInvariant();
+        return Context.Movies.AnyAsync(movie => (!excludedId.HasValue || movie.Id != excludedId.Value)
+            && movie.Title.Trim().ToUpper() == normalized);
+    }
+    public Task<int> ActorCountAsync(int movieId) => Context.MovieActors.CountAsync(link => link.MovieId == movieId);
     public override async ValueTask<Movie?> GetByIdAsync(int id) =>
-        await Context.Movies.Include(movie => movie.Genre).FirstOrDefaultAsync(movie => movie.Id == id);
+        await Context.Movies.Include(movie => movie.Genre).Include(movie => movie.Details).FirstOrDefaultAsync(movie => movie.Id == id);
     public Task<Movie?> GetWithActorsAsync(int id) =>
-        Context.Movies.Include(movie => movie.Actors).Include(movie => movie.MovieActors)
+        Context.Movies.Include(movie => movie.Genre).Include(movie => movie.Details).Include(movie => movie.Actors).Include(movie => movie.MovieActors)
             .FirstOrDefaultAsync(movie => movie.Id == id);
     public async Task<PagedResult<Movie>> GetFilteredListAsync(MovieQuery paging)
     {

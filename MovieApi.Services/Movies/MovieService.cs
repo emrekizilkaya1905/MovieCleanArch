@@ -47,7 +47,12 @@ public class MovieService(
         var genre = await unitOfWork.Genres.GetByIdAsync(request.GenreId);
         if (genre is null)
             return ServiceResult<MovieDto>.Fail($"Genre with ID {request.GenreId} does not exist. Select an existing genre.");
+        if (await unitOfWork.Movies.TitleExistsAsync(request.Title))
+            return ServiceResult<MovieDto>.Fail("A movie with this title already exists.");
+        var error = MovieBusinessRules.Validate(request.Year, genre.Name, request.Budget, 0, 0);
+        if (error is not null) return ServiceResult<MovieDto>.Fail(error);
         var movie = mapper.Map<Movie>(request);
+        if (request.Budget.HasValue) movie.Details = new MovieDetail { Budget = request.Budget.Value };
         movie.Genre = genre;
         movie.Title = movie.Title.Trim();
         
@@ -69,7 +74,19 @@ public class MovieService(
         var genre = await unitOfWork.Genres.GetByIdAsync(request.GenreId);
         if (genre is null)
             return ServiceResult.Fail($"Genre with ID {request.GenreId} does not exist. Select an existing genre.");
+        if (await unitOfWork.Movies.TitleExistsAsync(request.Title, id))
+            return ServiceResult.Fail("A movie with this title already exists.");
+        var error = MovieBusinessRules.Validate(request.Year, genre.Name,
+            request.Budget ?? movie.Details?.Budget,
+            await unitOfWork.Movies.ActorCountAsync(id), await unitOfWork.Reviews.CountByMovieAsync(id));
+        if (error is not null) return ServiceResult.Fail(error);
+        // Validate the proposed state before changing any tracked entity.
         mapper.Map(request, movie);
+        if (request.Budget.HasValue)
+        {
+            movie.Details ??= new MovieDetail();
+            movie.Details.Budget = request.Budget.Value;
+        }
         movie.Genre = genre;
         movie.Title = movie.Title.Trim();
         
