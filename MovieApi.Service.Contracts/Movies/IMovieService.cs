@@ -1,3 +1,4 @@
+using MovieApi.Core.Common;
 using MovieApi.Core;
 using MovieApi.Core.DTOs.Movies;
 using MovieApi.Core.DTOs.Movies.Create;
@@ -8,7 +9,7 @@ namespace MovieApi.Service.Contracts.Movies;
 
 public interface IMovieService
 {
-    Task<ServiceResult<List<MovieDto>>> GetAllListAsync(string? genre = null, int? year = null, string? actor = null);
+    Task<ServiceResult<PagedResult<MovieDto>>> GetAllListAsync(MovieQuery query);
     Task<ServiceResult<MovieDto>> GetByIdAsync(int id);
     Task<ServiceResult<MovieDetailDto>> GetDetailsAsync(int id);
     Task<ServiceResult<MovieDto>> CreateAsync(MovieCreateDto request);

@@ -1,3 +1,4 @@
+using MovieApi.Core.Common;
 using MovieApi.Core;
 using MovieApi.Core.DomainContracts;
 using MovieApi.Core.DTOs.Reviews;
@@ -13,15 +14,15 @@ public class ReviewService(
     IUnitOfWork unitOfWork,
     IMapper mapper) : IReviewService
 {
-    public async Task<ServiceResult<List<ReviewDto>>> GetByMovieAsync(int movieId)
+    public async Task<ServiceResult<PagedResult<ReviewDto>>> GetByMovieAsync(int movieId, PagingQuery query)
     {
         if (!await unitOfWork.Movies.AnyAsync(movieId))
         {
-            return ServiceResult<List<ReviewDto>>.Fail("Movie not found.", HttpStatusCode.NotFound);
+            return ServiceResult<PagedResult<ReviewDto>>.Fail("Movie not found.", HttpStatusCode.NotFound);
         }
 
-        var reviews = await unitOfWork.Reviews.GetByMovieAsync(movieId);
-        return ServiceResult<List<ReviewDto>>.Success(mapper.Map<List<ReviewDto>>(reviews));
+        var reviews = await unitOfWork.Reviews.GetByMovieAsync(movieId, query);
+        return ServiceResult<PagedResult<ReviewDto>>.Success(reviews.Map(items => mapper.Map<List<ReviewDto>>(items)));
     }
 
     public async Task<ServiceResult<ReviewDto>> CreateAsync(int movieId, ReviewCreateDto request)

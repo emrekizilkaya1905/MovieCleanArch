@@ -1,3 +1,5 @@
+using MovieApi.Core.DTOs.Movies;
+using MovieApi.Core.Common;
 using MovieApi.Core.DTOs.Movies.Create;
 using MovieApi.Core.DTOs.Movies.Update;
 using MovieApi.Core.Entities;
@@ -9,11 +11,8 @@ namespace MovieApi.Presentation.Controllers;
 public class MoviesController(IServiceManager serviceManager) : CustomBaseController
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll(
-        [FromQuery] string? genre = null,
-        [FromQuery] int? year = null,
-        [FromQuery] string? actor = null) =>
-        CreateActionResult(await serviceManager.MovieService.GetAllListAsync(genre, year, actor));
+    public async Task<IActionResult> GetAll([FromQuery] MovieQuery query) =>
+        CreateActionResult(await serviceManager.MovieService.GetAllListAsync(query));
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById([FromRoute] int id) =>

@@ -1,3 +1,4 @@
+using MovieApi.Core.Common;
 using MovieApi.Core.DTOs.Actors.AddToMovie;
 using MovieApi.Core.DTOs.Actors.Create;
 using MovieApi.Core.DTOs.Actors.Update;
@@ -9,8 +10,8 @@ namespace MovieApi.Presentation.Controllers;
 public class ActorsController(IServiceManager serviceManager) : CustomBaseController
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll() =>
-        CreateActionResult(await serviceManager.ActorService.GetAllListAsync());
+    public async Task<IActionResult> GetAll([FromQuery] PagingQuery query) =>
+        CreateActionResult(await serviceManager.ActorService.GetAllListAsync(query));
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById([FromRoute] int id) =>

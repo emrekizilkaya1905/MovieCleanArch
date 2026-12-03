@@ -1,3 +1,4 @@
+using MovieApi.Core.Common;
 using MovieApi.Core;
 using MovieApi.Core.DomainContracts;
 using MovieApi.Core.DTOs.Actors;
@@ -15,10 +16,10 @@ public class ActorService(
     IUnitOfWork unitOfWork,
     IMapper mapper) : IActorService
 {
-    public async Task<ServiceResult<List<ActorDto>>> GetAllListAsync()
+    public async Task<ServiceResult<PagedResult<ActorDto>>> GetAllListAsync(PagingQuery query)
     {
-        var actors = await unitOfWork.Actors.GetAllListAsync();
-        return ServiceResult<List<ActorDto>>.Success(mapper.Map<List<ActorDto>>(actors));
+        var actors = await unitOfWork.Actors.GetAllListAsync(query);
+        return ServiceResult<PagedResult<ActorDto>>.Success(actors.Map(items => mapper.Map<List<ActorDto>>(items)));
     }
 
     public async Task<ServiceResult<ActorDto>> GetByIdAsync(int id)

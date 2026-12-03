@@ -1,3 +1,5 @@
+using MovieApi.Core.Common;
+using MovieApi.Data.Extensions;
 using MovieApi.Core.DomainContracts;
 using MovieApi.Core.Entities;
 using MovieApi.Core.DTOs.Movies;
@@ -9,28 +11,28 @@ public class MovieRepository(AppDbContext context) : GenericRepository<Movie, in
     public Task<Movie?> GetWithActorsAsync(int id) =>
         Context.Movies.Include(movie => movie.Actors).Include(movie => movie.MovieActors)
             .FirstOrDefaultAsync(movie => movie.Id == id);
-    public async Task<List<Movie>> GetFilteredListAsync(string? genre = null, int? year = null, string? actor = null)
+    public async Task<PagedResult<Movie>> GetFilteredListAsync(MovieQuery paging)
     {
         var query = GetAll();
 
-        if (!string.IsNullOrWhiteSpace(genre))
+        if (!string.IsNullOrWhiteSpace(paging.Genre))
         {
-            var genreFilter = genre.Trim();
+            var genreFilter = paging.Genre.Trim();
             query = query.Where(movie => movie.Genre == genreFilter);
         }
 
-        if (year.HasValue)
+        if (paging.Year.HasValue)
         {
-            query = query.Where(movie => movie.Year == year.Value);
+            query = query.Where(movie => movie.Year == paging.Year.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(actor))
+        if (!string.IsNullOrWhiteSpace(paging.Actor))
         {
-            var actorFilter = actor.Trim();
+            var actorFilter = paging.Actor.Trim();
             query = query.Where(movie => movie.Actors.Any(person => person.Name.Contains(actorFilter)));
         }
 
-        return await query.OrderBy(movie => movie.Id).ToListAsync();
+        return await query.OrderBy(movie => movie.Id).ToPagedResultAsync(paging);
     }
     public async Task<MovieDetailDto?> GetDetailsAsync(int id)
     {

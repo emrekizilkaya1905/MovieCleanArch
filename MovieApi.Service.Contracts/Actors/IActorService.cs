@@ -1,3 +1,4 @@
+using MovieApi.Core.Common;
 using MovieApi.Core;
 using MovieApi.Core.DTOs.Actors;
 using MovieApi.Core.DTOs.Actors.AddToMovie;
@@ -8,7 +9,7 @@ namespace MovieApi.Service.Contracts.Actors;
 
 public interface IActorService
 {
-    Task<ServiceResult<List<ActorDto>>> GetAllListAsync();
+    Task<ServiceResult<PagedResult<ActorDto>>> GetAllListAsync(PagingQuery query);
     Task<ServiceResult<ActorDto>> GetByIdAsync(int id);
     Task<ServiceResult<ActorDto>> CreateAsync(ActorCreateDto request);
     Task<ServiceResult> UpdateAsync(int id, ActorUpdateDto request);
