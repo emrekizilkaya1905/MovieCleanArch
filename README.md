@@ -17,17 +17,17 @@ A .NET 10 Web API for managing movies, actors, roles and reviews. This project r
 
 ```text
 MovieCleanArch.slnx
-├── App.Domain/
+├── MovieApi.Core/
 │   ├── Common/BaseEntity.cs
 │   └── Entities/
-├── App.Application/
+├── MovieApi.Services/
 │   ├── Contracts/Persistence/
 │   ├── Movies/
 │   ├── Actors/
 │   ├── Reviews/
 │   ├── Extensions/ServiceExtension.cs
 │   └── ServiceResult.cs
-├── App.Persistence/
+├── MovieApi.Data/
 │   ├── Actors/
 │   ├── Movies/
 │   ├── MovieActors/
@@ -38,7 +38,7 @@ MovieCleanArch.slnx
 │   ├── AppDbContext.cs
 │   ├── GenericRepository.cs
 │   └── UnitOfWork.cs
-└── MovieCleanArch.API/
+└── MovieApi.API/
     ├── Controllers/
     ├── Extensions/SeedDataExtensions.cs
     ├── Properties/launchSettings.json
@@ -93,7 +93,7 @@ Deleting a movie cascades to its details, reviews and actor links. Actor records
 
 ### 1. Configure SQL Server
 
-Edit MovieCleanArch.API/appsettings.Development.json. The current development settings are:
+Edit MovieApi.API/appsettings.Development.json. The current development settings are:
 
 ```json
 {
@@ -126,13 +126,13 @@ Apply the migration:
 
 ```powershell
 $env:ASPNETCORE_ENVIRONMENT = "Development"
-dotnet ef database update --project App.Persistence --startup-project MovieCleanArch.API --context AppDbContext
+dotnet ef database update --project MovieApi.Data --startup-project MovieApi.API --context AppDbContext
 ```
 
 Visual Studio Package Manager Console alternative:
 
 ```powershell
-Update-Database -Project App.Persistence -StartupProject MovieCleanArch.API -Context AppDbContext -Args '--environment Development'
+Update-Database -Project MovieApi.Data -StartupProject MovieApi.API -Context AppDbContext -Args '--environment Development'
 ```
 
 The project includes the initialCleanMovie migration. A fresh checkout should apply it rather than create another initial migration. Apply migrations before starting the API: development startup runs SeedData and expects the schema to exist.
@@ -140,7 +140,7 @@ The project includes the initialCleanMovie migration. A fresh checkout should ap
 ### 4. Run
 
 ```powershell
-dotnet run --project MovieCleanArch.API --launch-profile https
+dotnet run --project MovieApi.API --launch-profile https
 ```
 
 If necessary, trust the HTTPS development certificate:
@@ -155,7 +155,7 @@ dotnet dev-certs https --trust
 | HTTP Swagger UI | http://localhost:5046/swagger |
 | OpenAPI document | https://localhost:7230/openapi/v1.json |
 
-For HTTP, run with `--launch-profile http`. Visual Studio launch profiles open Swagger automatically; when using a terminal, open the URL manually. Set MovieCleanArch.API as the startup project in Visual Studio.
+For HTTP, run with `--launch-profile http`. Visual Studio launch profiles open Swagger automatically; when using a terminal, open the URL manually. Set MovieApi.API as the startup project in Visual Studio.
 
 Swagger, OpenAPI and seed startup are enabled only in Development.
 
