@@ -44,9 +44,13 @@ public class MovieService(
 
     public async Task<ServiceResult<MovieDto>> CreateAsync(MovieCreateDto request)
     {
+        var genre = await unitOfWork.Genres.GetByIdAsync(request.GenreId);
+        if (genre is null)
+            return ServiceResult<MovieDto>.Fail($"Genre with ID {request.GenreId} does not exist. Select an existing genre.");
         var movie = mapper.Map<Movie>(request);
+        movie.Genre = genre;
         movie.Title = movie.Title.Trim();
-        movie.Genre = movie.Genre.Trim();
+        
 
         await unitOfWork.Movies.AddAsync(movie);
         await unitOfWork.SaveChangesAsync();
@@ -62,9 +66,13 @@ public class MovieService(
             return ServiceResult.Fail("Movie not found.", HttpStatusCode.NotFound);
         }
 
+        var genre = await unitOfWork.Genres.GetByIdAsync(request.GenreId);
+        if (genre is null)
+            return ServiceResult.Fail($"Genre with ID {request.GenreId} does not exist. Select an existing genre.");
         mapper.Map(request, movie);
+        movie.Genre = genre;
         movie.Title = movie.Title.Trim();
-        movie.Genre = movie.Genre.Trim();
+        
         await unitOfWork.SaveChangesAsync();
 
         return ServiceResult.Success(HttpStatusCode.NoContent);

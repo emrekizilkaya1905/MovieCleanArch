@@ -10,7 +10,7 @@ public class MovieConfiguration : IEntityTypeConfiguration<Movie>
     {
         builder.HasKey(movie => movie.Id);
         builder.Property(movie => movie.Title).IsRequired().HasMaxLength(200);
-        builder.Property(movie => movie.Genre).IsRequired().HasMaxLength(100);
+        builder.HasOne(movie => movie.Genre).WithMany(genre => genre.Movies).HasForeignKey(movie => movie.GenreId).OnDelete(DeleteBehavior.Restrict);
         builder.Property(movie => movie.Year).IsRequired();
         builder.Property(movie => movie.Duration).IsRequired();
 

@@ -15,7 +15,7 @@ public class GenericRepository<T, TId>(AppDbContext context) : IGenericRepositor
     public Task<bool> AnyAsync(TId id) => _dbSet.AnyAsync(entity => entity.Id.Equals(id));
     public IQueryable<T> GetAll() => _dbSet.AsNoTracking();
     public IQueryable<T> Where(Expression<Func<T, bool>> predicate) => _dbSet.Where(predicate).AsNoTracking();
-    public ValueTask<T?> GetByIdAsync(TId id) => _dbSet.FindAsync(id);
+    public virtual ValueTask<T?> GetByIdAsync(TId id) => _dbSet.FindAsync(id);
 
     public async ValueTask AddAsync(T entity)
     {

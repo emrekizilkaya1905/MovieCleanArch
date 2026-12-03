@@ -1,11 +1,11 @@
 using MovieApi.Data.Actors;
 using MovieApi.Data.Reviews;
 using MovieApi.Core.DomainContracts;
-using MovieApi.Data;
 using MovieApi.Data.Movies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MovieApi.Data.Genres;
 
 namespace MovieApi.Data.Extensions;
 
@@ -17,6 +17,7 @@ public static class RepositoryExtensions
             ?? throw new InvalidOperationException("ConnectionStrings:SqlServer is missing.");
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddScoped<IGenreRepository, GenreRepository>();
         services.AddScoped<IMovieRepository, MovieRepository>();
         services.AddScoped<IActorRepository, ActorRepository>();
         services.AddScoped<IReviewRepository, ReviewRepository>();

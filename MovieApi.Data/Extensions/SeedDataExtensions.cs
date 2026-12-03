@@ -13,6 +13,18 @@ public static class SeedDataExtensions
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         using var transaction = context.Database.BeginTransaction();
 
+        Genre FindOrAddGenre(string name)
+        {
+            var genre = context.Genres.Local.FirstOrDefault(g => g.Name == name)
+                ?? context.Genres.FirstOrDefault(g => g.Name == name);
+            if (genre is not null) return genre;
+            genre = new Genre { Name = name };
+            context.Genres.Add(genre);
+            return genre;
+        }
+        foreach (var name in new[] { "Crime", "Sci-Fi", "Drama", "Documentary" })
+            FindOrAddGenre(name);
+
         Actor FindOrAddActor(string name, int birthYear)
         {
             var actor = context.Actors.FirstOrDefault(a => a.Name == name && a.BirthYear == birthYear);
@@ -42,7 +54,7 @@ public static class SeedDataExtensions
 
             if (movie is null)
             {
-                movie = new Movie { Title = title, Year = year, Genre = genre, Duration = duration };
+                movie = new Movie { Title = title, Year = year, Genre = FindOrAddGenre(genre), Duration = duration };
                 context.Movies.Add(movie);
             }
 

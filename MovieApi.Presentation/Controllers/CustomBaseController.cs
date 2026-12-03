@@ -11,6 +11,9 @@ public abstract class CustomBaseController : ControllerBase
     [NonAction]
     public IActionResult CreateActionResult<T>(ServiceResult<T> result)
     {
+        if (result.IsFail)
+            return Problem(statusCode: (int)result.Status, title: "Request failed", detail: string.Join(" ", result.ErrorMessages ?? []));
+
         if (result.Status == HttpStatusCode.NoContent)
         {
             return NoContent();
@@ -27,6 +30,9 @@ public abstract class CustomBaseController : ControllerBase
     [NonAction]
     public IActionResult CreateActionResult(ServiceResult result)
     {
+        if (result.IsFail)
+            return Problem(statusCode: (int)result.Status, title: "Request failed", detail: string.Join(" ", result.ErrorMessages ?? []));
+
         if (result.Status == HttpStatusCode.NoContent)
         {
             return NoContent();

@@ -4,8 +4,10 @@ public class UnitOfWork(
     AppDbContext context,
     IMovieRepository movies,
     IActorRepository actors,
-    IReviewRepository reviews) : IUnitOfWork
+    IReviewRepository reviews,
+    IGenreRepository genres) : IUnitOfWork
 {
+    public IGenreRepository Genres { get; } = genres;
     public IMovieRepository Movies { get; } = movies;
     public IActorRepository Actors { get; } = actors;
     public IReviewRepository Reviews { get; } = reviews;

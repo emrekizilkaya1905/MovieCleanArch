@@ -10,14 +10,16 @@ public class MovieMappingProfile : Profile
 {
     public MovieMappingProfile()
     {
-        CreateMap<Movie, MovieDto>();
+        CreateMap<Movie, MovieDto>().ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre.Name));
         CreateMap<MovieCreateDto, Movie>()
+            .ForMember(dest => dest.Genre, opt => opt.Ignore())
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.MovieActors, opt => opt.Ignore())
             .ForMember(dest => dest.Details, opt => opt.Ignore())
             .ForMember(dest => dest.Actors, opt => opt.Ignore())
             .ForMember(dest => dest.Reviews, opt => opt.Ignore());
         CreateMap<MovieUpdateDto, Movie>()
+            .ForMember(dest => dest.Genre, opt => opt.Ignore())
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.MovieActors, opt => opt.Ignore())
             .ForMember(dest => dest.Details, opt => opt.Ignore())

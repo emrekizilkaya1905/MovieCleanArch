@@ -8,17 +8,19 @@ using Microsoft.EntityFrameworkCore;
 namespace MovieApi.Data.Movies;
 public class MovieRepository(AppDbContext context) : GenericRepository<Movie, int>(context), IMovieRepository
 {
+    public override async ValueTask<Movie?> GetByIdAsync(int id) =>
+        await Context.Movies.Include(movie => movie.Genre).FirstOrDefaultAsync(movie => movie.Id == id);
     public Task<Movie?> GetWithActorsAsync(int id) =>
         Context.Movies.Include(movie => movie.Actors).Include(movie => movie.MovieActors)
             .FirstOrDefaultAsync(movie => movie.Id == id);
     public async Task<PagedResult<Movie>> GetFilteredListAsync(MovieQuery paging)
     {
-        var query = GetAll();
+        var query = GetAll().Include(movie => movie.Genre).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(paging.Genre))
         {
             var genreFilter = paging.Genre.Trim();
-            query = query.Where(movie => movie.Genre == genreFilter);
+            query = query.Where(movie => movie.Genre.Name == genreFilter);
         }
 
         if (paging.Year.HasValue)
@@ -42,7 +44,8 @@ public class MovieRepository(AppDbContext context) : GenericRepository<Movie, in
                 Id = movie.Id,
                 Title = movie.Title,
                 Year = movie.Year,
-                Genre = movie.Genre,
+                GenreId = movie.GenreId,
+                Genre = movie.Genre.Name,
                 Duration = movie.Duration,
                 Synopsis = movie.Details == null ? null : movie.Details.Synopsis,
                 Language = movie.Details == null ? null : movie.Details.Language,
