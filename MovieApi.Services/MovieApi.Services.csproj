@@ -11,8 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Common\" />
-    <Folder Include="Contracts\Persistence\" />
     <Folder Include="Movies\" />
     <Folder Include="Actors\" />
     <Folder Include="Extensions\" />

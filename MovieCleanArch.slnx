@@ -14,4 +14,7 @@
   <Folder Name="/Src/Infrastructure/">
     <Project Path="MovieApi.Data/MovieApi.Data.csproj" Id="6c50dc21-6495-42ff-b8a1-d119cdb09d05" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/MovieApi.Services.Tests/MovieApi.Services.Tests.csproj" />
+  </Folder>
 </Solution>
