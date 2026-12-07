@@ -1,15 +1,13 @@
 <Solution>
-  <Folder Name="/Src/">
-    <File Path="src/Odev5Yapilacaklar.md" />
-  </Folder>
+  <Folder Name="/Src/" />
   <Folder Name="/Src/API/">
-    <Project Path="MovieApi.Presentation/MovieApi.Presentation.csproj" Id="dbaf96f1-1ddb-46c0-85e6-9fe62d15f88c" />
     <Project Path="MovieApi.API/MovieApi.API.csproj" />
+    <Project Path="MovieApi.Presentation/MovieApi.Presentation.csproj" Id="dbaf96f1-1ddb-46c0-85e6-9fe62d15f88c" />
   </Folder>
   <Folder Name="/Src/Core/">
-    <Project Path="MovieApi.Services/MovieApi.Services.csproj" Id="37cea3c0-7733-4535-99e8-61c8d2e93456" />
-    <Project Path="MovieApi.Service.Contracts/MovieApi.Service.Contracts.csproj" Id="ca534f0b-9378-4ef2-a66f-92b5dd6fbfbd" />
     <Project Path="MovieApi.Core/MovieApi.Core.csproj" Id="0263899f-c04b-4d98-ac99-9af847474c20" />
+    <Project Path="MovieApi.Service.Contracts/MovieApi.Service.Contracts.csproj" Id="ca534f0b-9378-4ef2-a66f-92b5dd6fbfbd" />
+    <Project Path="MovieApi.Services/MovieApi.Services.csproj" Id="37cea3c0-7733-4535-99e8-61c8d2e93456" />
   </Folder>
   <Folder Name="/Src/Infrastructure/">
     <Project Path="MovieApi.Data/MovieApi.Data.csproj" Id="6c50dc21-6495-42ff-b8a1-d119cdb09d05" />
