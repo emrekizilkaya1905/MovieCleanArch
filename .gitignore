@@ -363,3 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 # Local assignment checklist
 /src/Odev5Yapilacaklar.md
+
+/tests/MovieApi.Services.Tests/V2Yapilacaklar.md
