@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using MovieApi.Core.DTOs.Movies.Patch;
 using MovieApi.Core.DTOs.Movies;
@@ -10,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace MovieApi.Presentation.Controllers;
 
+[ApiVersion(1.0)]
 public class MoviesController(IServiceManager serviceManager) : CustomBaseController
 {
     [HttpGet]

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace MovieApi.Presentation.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
 public abstract class CustomBaseController : ControllerBase
 {
     [NonAction]

@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using MovieApi.Core.Common;
 using MovieApi.Core.DTOs.Actors.AddToMovie;
 using MovieApi.Core.DTOs.Actors.Create;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace MovieApi.Presentation.Controllers;
 
+[ApiVersion(1.0)]
 public class ActorsController(IServiceManager serviceManager) : CustomBaseController
 {
     [HttpGet]
@@ -25,7 +27,7 @@ public class ActorsController(IServiceManager serviceManager) : CustomBaseContro
     public async Task<IActionResult> Update([FromRoute] int id, [FromBody] ActorUpdateDto request) =>
         CreateActionResult(await serviceManager.ActorService.UpdateAsync(id, request));
 
-    [HttpPost("/api/movies/{movieId:int}/actors/{actorId:int}")]
+    [HttpPost("/api/v{version:apiVersion}/movies/{movieId:int}/actors/{actorId:int}")]
     public async Task<IActionResult> AddToMovie(
         [FromRoute] int movieId,
         [FromRoute] int actorId,

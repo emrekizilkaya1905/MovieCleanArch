@@ -11,6 +11,7 @@ using MovieApi.Core.Entities;
 using MovieApi.Service.Contracts.Movies;
 using System.Net;
 using AutoMapper;
+using MovieApi.Core.DTOs.Movies.V2;
 
 namespace MovieApi.Services.Movies;
 
@@ -22,6 +23,14 @@ public class MovieService(
     {
         var movies = await unitOfWork.Movies.GetFilteredListAsync(query);
         return ServiceResult<PagedResult<MovieDto>>.Success(movies.Map(items => mapper.Map<List<MovieDto>>(items)));
+    }
+
+    public async Task<ServiceResult<MovieV2Dto>> GetByIdV2Async(int id)
+    {
+        var movie = await unitOfWork.Movies.GetByIdAsync(id);
+        return movie is null
+            ? ServiceResult<MovieV2Dto>.Fail("Movie not found.", HttpStatusCode.NotFound)
+            : ServiceResult<MovieV2Dto>.Success(mapper.Map<MovieV2Dto>(movie));
     }
 
     public async Task<ServiceResult<MovieDto>> GetByIdAsync(int id)
@@ -62,7 +71,7 @@ public class MovieService(
         await unitOfWork.Movies.AddAsync(movie);
         await unitOfWork.SaveChangesAsync();
 
-        return ServiceResult<MovieDto>.SuccessAsCreated(mapper.Map<MovieDto>(movie), $"/api/movies/{movie.Id}");
+        return ServiceResult<MovieDto>.SuccessAsCreated(mapper.Map<MovieDto>(movie), $"/api/v1/movies/{movie.Id}");
     }
 
     public async Task<ServiceResult> UpdateAsync(int id, MovieUpdateDto request)

@@ -37,7 +37,7 @@ public class ActorService(
         await unitOfWork.Actors.AddAsync(actor);
         await unitOfWork.SaveChangesAsync();
 
-        return ServiceResult<ActorDto>.SuccessAsCreated(mapper.Map<ActorDto>(actor), $"/api/actors/{actor.Id}");
+        return ServiceResult<ActorDto>.SuccessAsCreated(mapper.Map<ActorDto>(actor), $"/api/v1/actors/{actor.Id}");
     }
 
     public async Task<ServiceResult> UpdateAsync(int id, ActorUpdateDto request)

@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using MovieApi.API.ExceptionHandling;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -20,7 +21,19 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddRepositories(builder.Configuration);
 builder.Services.AddServices();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(1, 0);
+    options.AssumeDefaultVersionWhenUnspecified = false;
+    options.ReportApiVersions = true;
+    options.ApiVersionReader = new UrlSegmentApiVersionReader();
+})
+.AddMvc()
+.AddApiExplorer(options =>
+{
+    options.GroupNameFormat = "'v'VVV";
+    options.SubstituteApiVersionInUrl = true;
+}).AddOpenApi();
 
 var app = builder.Build();
 
@@ -58,10 +71,11 @@ app.UseStatusCodePages(async statusContext =>
 if (app.Environment.IsDevelopment())
 {
     app.Services.SeedData();
-    app.MapOpenApi();
+    app.MapOpenApi().WithDocumentPerVersion();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "Movie Clean Architecture API v1");
+        options.SwaggerEndpoint("/openapi/v1.json", "Movie API v1");
+        options.SwaggerEndpoint("/openapi/v2.json", "Movie API v2");
     });
 }
 
