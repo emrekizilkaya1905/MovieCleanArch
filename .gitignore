@@ -365,3 +365,9 @@ FodyWeavers.xsd
 /src/Odev5Yapilacaklar.md
 
 /tests/MovieApi.Services.Tests/V2Yapilacaklar.md
+
+# DocFX generated output and metadata
+/docs/_site/
+/docs/api/
+/docs/obj/
+/docs/.cache/
