@@ -1,60 +1,67 @@
 ---
 title: Movie API
+_layout: landing
 _disableToc: true
 _disableBreadcrumb: true
 _disableAffix: true
 ---
 
-# Movie API
+<div class="movie-hero">
+<p class="movie-eyebrow">.NET 10 · CLEAN ARCHITECTURE · API V1 + V2</p>
+<h1>Every movie has a story.<br>Explore it through an API.</h1>
+<p class="movie-lead">Browse movies, explore cast roles, and read reviews. A .NET 10 REST API with filtering, pagination and versioned responses.</p>
+<div class="movie-actions">
+<a class="btn movie-primary" href="articles/getting-started.md">Quick Start <span aria-hidden="true">→</span></a>
+<a class="btn btn-outline-secondary" href="articles/rest-api.md">Explore REST API</a>
+</div>
+</div>
 
-**A .NET 10 REST API for movies, actors, cast roles, and reviews.**
+## Your first request
 
-Browse movies by genre, year, or actor. Open a movie to see its details, cast, and reviews in one response.
-
-<p>
-  <a class="btn btn-warning" href="#quick-start">Quick Start</a>
-  <a class="btn btn-outline-secondary" href="#rest-api">Explore REST API</a>
-</p>
-
-## Try a request
-
-With the API running locally, this request finds crime movies released in 1972 with an actor matching `Pacino`.
+Find crime movies from 1972 featuring an actor whose name contains `Pacino`.
+**Run the API locally first.** This documentation site does not host the API or its database.
 
 ```http
-GET https://localhost:7230/api/movies?genre=Crime&year=1972&actor=Pacino&page=1&pageSize=10
+GET https://localhost:7230/api/v1/movies?genre=Crime&year=1972&actor=Pacino&page=1&pageSize=10
 Accept: application/json
 ```
 
-The response includes the matching movies, total item count, and pagination information.
+Returns a paged list of matching movies. Example using the development seed:
 
-## Quick Start
-
-Use the .NET 10 SDK and SQL Server. The default development connection uses SQL Server LocalDB on Windows with the instance `NlayerLocalDB`. For another SQL Server instance, set `ConnectionStrings__SqlServer`.
-
-Run these commands from the solution directory with the EF Core CLI installed.
-
-```sh
-dotnet restore MovieCleanArch.slnx
-dotnet ef database update --project MovieApi.Data --startup-project MovieApi.API -- --environment Development
-dotnet run --project MovieApi.API --launch-profile https
+```json
+{
+  "data": {
+    "items": [
+      {
+        "id": 1,
+        "title": "The Godfather",
+        "year": 1972,
+        "genreId": 1,
+        "genre": "Crime",
+        "duration": 175
+      }
+    ],
+    "totalItems": 1,
+    "currentPage": 1,
+    "totalPages": 1,
+    "pageSize": 10
+  },
+  "errorMessages": null
+}
 ```
 
-Open [local Swagger](https://localhost:7230/swagger) to try the endpoints against the Development database. The application adds sample movies, actors, roles, and reviews at startup.
+## How a request travels through the architecture
 
-## REST API
+The example below follows `GET /api/v1/movies/1` through the actual controller, service and repository. Code excerpts are shortened for readability; arrows show runtime calls, not project references.
 
-| Use case | Endpoint |
-| --- | --- |
-| Browse and filter movies | `GET /api/movies` |
-| View movie details, cast, and reviews | `GET /api/movies/{id}/details` |
-| Create a movie | `POST /api/movies` |
-| Update selected movie or detail fields | `PATCH /api/movies/{id}` |
-| Browse actors | `GET /api/actors` |
-| Link an actor to a movie with a role | `POST /api/movies/{movieId}/actors/{actorId}` |
-| List or add reviews | `GET /api/movies/{movieId}/reviews` · `POST /api/movies/{movieId}/reviews` |
+[![A movie request flows from MoviesController through MovieService and repository contracts to MovieRepository, then returns a DTO as 200 OK or a 404 ProblemDetails response.](images/movie-request-flow.png)](images/movie-request-flow.png)
 
-## Architecture
+[Explore the architecture](articles/architecture.md). Open the image to view the code at full size.
 
-Controllers call the service layer through `IServiceManager`. Services enforce rules such as review limits and duplicate cast links, then persist changes through `IUnitOfWork`. EF Core repositories handle SQL Server access. The service tests use mocks for repository and unit-of-work dependencies.
+<div class="movie-cards">
+<a class="movie-card" href="articles/rest-api.md"><span class="movie-card-label">01 / USE IT</span><h3>REST API</h3><p>Endpoints, request bodies, paging and the difference between v1 and v2.</p><span>Explore endpoints →</span></a>
+<a class="movie-card" href="articles/architecture.md"><span class="movie-card-label">02 / UNDERSTAND IT</span><h3>Architecture</h3><p>Six projects, a clear request flow and business rules in the service layer.</p><span>Follow a request →</span></a>
+<a class="movie-card" href="reference.md"><span class="movie-card-label">03 / BUILD WITH IT</span><h3>.NET Reference</h3><p>Generated documentation for C# types, service contracts and repositories.</p><span>Browse the code reference →</span></a>
+</div>
 
-Use the reference tab in the top navigation to browse the generated C# namespaces and types.
+<p class="movie-source"><a href="https://github.com/emrekizilkaya1905/MovieCleanArch">View source on GitHub ↗</a></p>

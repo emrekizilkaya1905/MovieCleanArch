@@ -1,0 +1,19 @@
+.movie-hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 2.8rem; max-width: 860px; }
+.movie-eyebrow { font-size: .76rem; font-weight: 700; letter-spacing: .14em; color: var(--bs-secondary-color); }
+.movie-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 750; margin: 1rem 0 1.4rem; }
+.movie-lead { max-width: 650px; font-size: 1.2rem; line-height: 1.7; color: var(--bs-secondary-color); }
+.movie-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.movie-actions .btn { padding: .8rem 1.25rem; font-weight: 650; border-radius: .5rem; }
+.movie-primary { background: #f0b429; border: 1px solid #f0b429; color: #201807; }
+.movie-primary:hover, .movie-primary:focus-visible { background: #d99a0b; border-color: #d99a0b; color: #171103; }
+.movie-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; margin: 3rem 0 2rem; }
+.movie-card { display: block; padding: 1.7rem; border: 1px solid var(--bs-border-color); border-radius: .8rem; color: var(--bs-body-color); text-decoration: none; background: var(--bs-tertiary-bg); }
+.movie-card:hover { border-color: #bc8509; color: var(--bs-body-color); text-decoration: none; }
+.movie-card:focus-visible { outline: 3px solid #bc8509; outline-offset: 3px; }
+.movie-card-label { display: block; font-size: .72rem; letter-spacing: .1em; color: var(--bs-secondary-color); margin-bottom: 1rem; }
+.movie-card h3 { margin: 0 0 .7rem; font-size: 1.3rem; }
+.movie-card p { color: var(--bs-secondary-color); line-height: 1.65; }
+.movie-card > span:last-child { font-size: .9rem; font-weight: 600; }
+.movie-source { padding: 1rem 0 2rem; font-size: .9rem; }
+.navbar-brand img { max-height: 32px; width: auto; }
+@media (max-width: 760px) { .movie-cards { grid-template-columns: 1fr; } }

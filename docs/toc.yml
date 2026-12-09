@@ -1,4 +1,11 @@
-- name: Docs
-  href: articles/
-- name: API
-  href: api/
+- name: Home
+  href: index.md
+- name: Quick Start
+  href: articles/getting-started.md
+- name: REST API
+  href: articles/rest-api.md
+- name: Architecture
+  href: articles/architecture.md
+- name: .NET Reference
+  href: api/toc.yml
+  homepage: reference.md

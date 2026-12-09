@@ -1,4 +1,6 @@
-- name: Introduction
-  href: introduction.md
-- name: Getting Started
+- name: Quick Start
   href: getting-started.md
+- name: REST API
+  href: rest-api.md
+- name: Architecture
+  href: architecture.md

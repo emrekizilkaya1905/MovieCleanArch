@@ -20,7 +20,8 @@
           "**/*.{md,yml}"
         ],
         "exclude": [
-          "_site/**"
+          "_site/**",
+          "custom/**"
         ]
       }
     ],
@@ -34,13 +35,16 @@
     "output": "_site",
     "template": [
       "default",
-      "modern"
+      "modern",
+      "custom"
     ],
     "globalMetadata": {
-      "_appName": "Movie API Documentation",
+      "_appName": "Movie API",
       "_appTitle": "Movie API Documentation",
       "_enableSearch": true,
-      "pdf": false
+      "pdf": false,
+      "_appLogoPath": "images/movie-logo.png",
+      "_appFaviconPath": "images/movie-logo.png"
     }
   }
 }
