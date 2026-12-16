@@ -1,5 +1,6 @@
 using Asp.Versioning;
 using MovieApi.API.ExceptionHandling;
+using MovieApi.API.Middleware;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using MovieApi.Core.Entities;
@@ -37,6 +38,7 @@ builder.Services.AddApiVersioning(options =>
 
 var app = builder.Build();
 
+app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseExceptionHandler();
 // Supply a standard body for errors without one (including negotiation failures).
 app.UseStatusCodePages(async statusContext =>
